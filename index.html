@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b19">
+<meta name="description" content="A little birthday universe made with love for Anu.">
+<title>For Anu — A Birthday Made of Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#160b19;--wine:#351426;--rose:#f18aa9;--rose2:#c94f78;--blush:#ffdce7;--gold:#f3d49a;--cream:#fff5ef;--muted:#d8b9c7;--glass:#ffffff0c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:Manrope, sans-serif;overflow-x:hidden}button{font:inherit}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 18% 15%,#8b315044,transparent 42%),radial-gradient(ellipse at 85% 80%,#a13d6740,transparent 45%),linear-gradient(145deg,#160b19,#281222 55%,#130a18)}
+#stars,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#stars{z-index:-1}#fx{z-index:80}
+.topbar{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,42px);background:#160b19b8;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff10}
+.brand{font:600 25px "Dancing Script",cursive;color:var(--rose)}.top-actions{display:flex;gap:9px;align-items:center}
+.pill{border:1px solid #f18aa966;background:#ffffff08;color:var(--cream);border-radius:30px;padding:9px 14px;font-size:11px;cursor:pointer}
+.progress-track{position:fixed;z-index:49;top:57px;left:0;width:100%;height:2px;background:#ffffff12}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose2),var(--gold));transition:width .6s}
+.screen{display:none;min-height:100svh;padding:105px 20px 55px;align-items:center;justify-content:center;text-align:center;animation:appear .8s ease both}.screen.active{display:flex}
+.wrap{width:min(980px,100%);margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:4px;color:var(--gold);font-size:10px;margin-bottom:18px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;margin:0}h1{font-size:clamp(54px,10vw,105px);line-height:.98}h2{font-size:clamp(39px,7vw,68px);line-height:1.02}h3{font-size:30px}.script{font-family:"Dancing Script",cursive;color:var(--rose)}.gold{color:var(--gold)}.lead{max-width:650px;margin:22px auto;color:var(--muted);font-size:14px;line-height:2}
+.btn{border:1px solid #ffffff38;border-radius:40px;padding:14px 25px;background:linear-gradient(120deg,#f18aa9,#c94f78);color:white;letter-spacing:1px;font-size:11px;box-shadow:0 12px 35px #d94c7c38;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px #d94c7c60}.btn.ghost{background:transparent;border-color:#f18aa977;color:var(--blush);box-shadow:none}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.heart{display:inline-block;filter:drop-shadow(0 0 22px #ff78a8);animation:pulse 1.8s infinite}.hero-heart{font-size:76px;margin:0 0 22px}
+@keyframes pulse{50%{transform:scale(1.13)}}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{border:1px solid #f18aa933;background:linear-gradient(145deg,#ffffff0e,#ffffff04);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 80px #0003}
+.countdown{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);margin:32px auto}.timebox{min-width:76px;padding:17px 12px;border:1px solid #f18aa94d;border-radius:16px;background:#ffffff09}.timebox strong{display:block;font:600 clamp(30px,6vw,48px) "Cormorant Garamond",serif;color:var(--gold)}.timebox span{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.cake{width:260px;height:230px;margin:38px auto 25px;position:relative}.candles{display:flex;justify-content:center;gap:25px;height:78px;position:relative;z-index:3}.candle{height:59px;width:12px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 6px,#f18aa9 6px 12px);position:relative}.flame{position:absolute;top:-24px;left:-2px;width:16px;height:22px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff8c4 5%,#ffc05d 60%,#ff684c);box-shadow:0 0 19px #ffb54c;animation:flicker .28s infinite alternate;cursor:pointer;transition:.2s}.cake-top{width:190px;height:61px;margin:auto;background:#ffb8cb;border-radius:50% 50% 8px 8px;border-bottom:10px dotted #fff0e8}.cake-base{width:225px;height:65px;margin:auto;background:linear-gradient(90deg,#a93668,#f18aa9,#a93668);border-radius:8px 8px 20px 20px;border-bottom:9px solid #ffc8d8}.plate{width:255px;height:13px;margin:auto;background:#f8dce7;border-radius:50%}
+@keyframes flicker{to{transform:rotate(5deg) scale(.86)}}
+.wishes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px auto;text-align:left}.wish{padding:22px;border:1px solid #f18aa933;border-radius:18px;background:#ffffff08}.wish b{font:600 24px "Cormorant Garamond",serif;color:var(--gold)}.wish p{font-size:12px;line-height:1.9;color:var(--muted);margin-bottom:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:32px auto}.photo{background:#fff4eb;padding:8px 8px 15px;color:#4b2a3a;transform:rotate(var(--r));box-shadow:0 12px 30px #0005;transition:.3s;cursor:pointer}.photo:hover{transform:rotate(0) scale(1.035);z-index:2}.photo img{width:100%;aspect-ratio:1/1.12;object-fit:cover;display:block;background:#e8c6d2}.photo figcaption{font:19px "Dancing Script",cursive;padding-top:9px}.hint{color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;z-index:70;background:#09050ceF;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.slide-stage{width:min(900px,100%);position:relative;text-align:center}.slide-stage img{max-height:72vh;max-width:100%;object-fit:contain;border:8px solid #fff4eb;box-shadow:0 20px 80px #0009}.slide-caption{font:26px "Dancing Script",cursive;color:var(--blush);margin:15px}.slide-controls{display:flex;justify-content:center;gap:12px;margin-top:15px}.close{position:absolute;right:0;top:-42px}
+.envelope-scene{height:310px;display:grid;place-items:center;margin:25px auto}.envelope{position:relative;width:min(340px,82vw);height:220px;cursor:pointer;filter:drop-shadow(0 20px 25px #0006);transition:transform .4s}.envelope:hover{transform:translateY(-5px)}.env-back{position:absolute;inset:0;background:#d97998;border-radius:8px}.env-paper{position:absolute;left:8%;width:84%;height:180px;bottom:12px;background:#fff3e9;color:#71374f;padding:20px 14px;font:23px "Dancing Script",cursive;transition:transform .9s;z-index:1}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f5a9bd,#d86c91);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3}.env-flap{position:absolute;inset:0;background:#f8bfd0;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:4}.seal{position:absolute;z-index:5;left:calc(50% - 22px);top:48%;width:44px;height:44px;border-radius:50%;background:#9e345d;color:#ffe3eb;display:grid;place-items:center;font-size:20px;box-shadow:0 3px 12px #7e244c88;transition:.3s}.envelope.opened .env-flap{transform:rotateX(180deg);z-index:0}.envelope.opened .env-paper{transform:translateY(-135px);z-index:2}.envelope.opened .seal{opacity:0;transform:scale(.4)}
+.letter{max-width:700px;margin:22px auto;background:linear-gradient(145deg,#fff4e9,#f8dce5);color:#542b40;border-radius:5px;padding:clamp(22px,5vw,42px);text-align:left;box-shadow:0 20px 70px #0006;display:none}.letter.show{display:block;animation:appear .9s both}.letter h3{font-size:26px;margin-bottom:15px}.letter p{font:clamp(20px,3vw,26px)/1.75 "Dancing Script",cursive;white-space:pre-line}
+.bouquet{min-height:310px;display:flex;justify-content:center;align-items:flex-end;gap:0;margin:25px auto 15px;position:relative}.stem{height:200px;width:5px;background:linear-gradient(#7fb47a,#285e45);border-radius:8px;transform-origin:bottom;position:relative;animation:grow 1.2s ease both}.stem:nth-child(1){transform:rotate(-27deg);height:165px}.stem:nth-child(2){transform:rotate(-13deg);height:195px}.stem:nth-child(3){height:220px}.stem:nth-child(4){transform:rotate(13deg);height:195px}.stem:nth-child(5){transform:rotate(27deg);height:165px}
+.rosehead{position:absolute;top:-43px;left:-21px;width:47px;height:47px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#ffd5df 0 12%,#ee7094 14% 32%,#bb315f 34% 53%,#f18aa9 55% 70%,#9d234d 72%);box-shadow:0 0 22px #f18aa955;animation:bloom 1.4s .5s both;transform:scale(0)}.leaf{position:absolute;top:60px;left:-14px;width:22px;height:12px;background:#679a67;border-radius:100% 0 100% 0;transform:rotate(-25deg)}.leaf.right{left:0;top:105px;transform:rotate(35deg)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes bloom{to{transform:scale(1)}}
+.gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:30px auto}.gift{border:1px solid #f18aa944;background:#ffffff09;color:white;border-radius:17px;padding:18px 8px;min-height:130px;cursor:pointer;transition:.25s}.gift:hover{transform:translateY(-5px);background:#f18aa91b}.gift .emoji{font-size:39px;display:block;margin-bottom:9px}.gift small{display:block;color:var(--muted);font-size:10px;margin-top:5px}#giftMessage{min-height:65px;color:var(--gold);font:25px "Dancing Script",cursive;line-height:1.5}
+.secret{display:none;max-width:680px;margin:25px auto;padding:28px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(140deg,#f3d49a16,#f18aa91b);animation:appear 1s both}.secret.show{display:block}.secret p{font:27px/1.6 "Dancing Script",cursive;color:var(--blush)}
+.final-card{border:1px solid #f18aa955;background:#ffffff09;border-radius:28px;padding:clamp(28px,6vw,55px);box-shadow:0 0 90px #d94c7c18}.final-card p{max-width:650px;margin:25px auto;color:var(--muted);line-height:2;font-size:14px}
+.footer{margin-top:35px;color:#a9859a;font-size:9px;letter-spacing:2px}
+#fireworks{position:fixed;inset:0;z-index:75;pointer-events:none;display:none}#fireworks.active{display:block}
+/* Birthday words that bloom into the night sky with the fireworks */
+#skyMessage{position:fixed;z-index:76;top:clamp(72px,13vh,135px);left:0;right:0;display:none;pointer-events:none;text-align:center;padding:0 14px;filter:drop-shadow(0 5px 24px #09030c);}
+#skyMessage.show{display:block;animation:skyReveal .85s cubic-bezier(.18,.85,.25,1.25) both;}
+#skyMessage .sky-title{font:700 clamp(34px,7.5vw,82px)/.98 "Cormorant Garamond",serif;letter-spacing:clamp(1px,.45vw,5px);text-transform:uppercase;background:linear-gradient(100deg,#fff7e8 5%,#ffd5e2 35%,#f3d49a 68%,#fff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px #f18aa977,0 0 55px #f3d49a44;}
+#skyMessage .sky-love{display:block;margin-top:13px;font:600 clamp(29px,6.2vw,66px)/1.05 "Dancing Script",cursive;color:#ffe5ed;text-shadow:0 0 12px #ff8eae,0 0 32px #f18aa9,0 0 60px #d9b7ff;animation:skyLovePop .9s .35s both;}
+#skyMessage .sky-note{margin-top:13px;font:500 clamp(10px,1.8vw,15px)/1.5 Manrope,sans-serif;letter-spacing:clamp(2px,.55vw,5px);text-transform:uppercase;color:#f3d49a;text-shadow:0 0 16px #f3d49a99;animation:skyLovePop .9s .65s both;}
+#skyMessage .sky-sparkle{display:block;margin-top:10px;color:#fff0c8;font-size:clamp(17px,3vw,27px);letter-spacing:12px;text-shadow:0 0 20px #f3d49a;animation:skyLovePop .9s .85s both;}
+@keyframes skyReveal{0%{opacity:0;transform:translateY(35px) scale(.72);filter:blur(9px)}70%{opacity:1;transform:translateY(-4px) scale(1.035);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes skyLovePop{0%{opacity:0;transform:translateY(20px) scale(.7)}75%{opacity:1;transform:translateY(-3px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){#skyMessage{top:clamp(82px,16vh,140px)}#skyMessage .sky-title{letter-spacing:1px}#skyMessage .sky-love{margin-top:10px}#skyMessage .sky-note{letter-spacing:2px}}
+
+/* PASSWORD GATE */
+body.locked{overflow:hidden}
+#passwordGate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#69304f88,transparent 55%),linear-gradient(145deg,#160b19f5,#281222f7);backdrop-filter:blur(18px)}
+#passwordGate.hidden{display:none}
+.gate-card{width:min(460px,100%);padding:clamp(27px,6vw,48px);border:1px solid #f18aa955;border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 30px 100px #0008;text-align:center}
+.gate-heart{font-size:57px;color:var(--rose);filter:drop-shadow(0 0 20px #f18aa9);animation:pulse 1.8s infinite;margin:10px 0 20px}
+.gate-title{font:500 clamp(39px,8vw,55px)/1 "Cormorant Garamond",serif;color:var(--blush)}
+.gate-copy{font-size:13px;line-height:1.9;color:var(--muted);margin:17px auto 25px}
+.gate-input{width:100%;border:1px solid #f18aa966;border-radius:14px;background:#ffffff0c;color:#fff5ef;padding:15px 16px;font:14px Manrope,sans-serif;text-align:center;letter-spacing:3px;outline:none}
+.gate-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f3d49a20}
+.gate-submit{width:100%;margin-top:13px}
+.gate-error{min-height:22px;margin-top:12px;color:#ffb0c4;font-size:12px}
+.gate-foot{margin-top:22px;color:#b991a5;font:18px "Dancing Script",cursive}
+
+@media(max-width:650px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.wishes{grid-template-columns:1fr}.gift-grid{grid-template-columns:repeat(2,1fr)}.countdown{gap:7px}.timebox{min-width:65px;padding:13px 7px}.topbar{padding:12px 15px}.brand{font-size:22px}.screen{padding-top:95px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="locked">
+
+<div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <form class="gate-card" id="passwordForm">
+    <div class="eyebrow">A private little surprise</div>
+    <div class="gate-heart">♡</div>
+    <h1 class="gate-title" id="gateTitle">Only for you,<br><span class="script">Anu.</span></h1>
+    <p class="gate-copy">A little world, a thousand feelings, and one very special person.<br>Enter the secret password to unlock your birthday universe.</p>
+    <label for="birthdayPassword" class="hint" style="display:block;margin-bottom:10px">YOUR SECRET PASSWORD</label>
+    <input class="gate-input" id="birthdayPassword" type="password" placeholder="Enter password" autocomplete="off" required>
+    <button class="btn gate-submit" type="submit">UNLOCK MY SURPRISE ♡</button>
+    <div class="gate-error" id="gateError" aria-live="polite"></div>
+    <div class="gate-foot">Made with love Darling, just for you. ♾️</div>
+  </form>
+</div>
+
+<canvas id="stars"></canvas><canvas id="fx"></canvas><canvas id="fireworks"></canvas>
+<div id="skyMessage" aria-live="polite" aria-hidden="true">
+  <div class="sky-title">HAPPY BIRTHDAY DARLING</div>
+  <span class="sky-love">I LOVE YOU SO MUCH</span>
+  <div class="sky-note">YOU ARE MY FAVOURITE UNIVERSE</div>
+  <span class="sky-sparkle">✦ ♡ ✦</span>
+</div>
+<header class="topbar"><div class="brand">a little universe for Anu ♡</div><div class="top-actions"><button class="pill" id="musicBtn">♫ Play our song</button><button class="pill" id="soundBtn" aria-label="Toggle sound effects">♡ Sound on</button></div></header>
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+<audio id="music" loop preload="none"><source src="music.mp3" type="audio/mpeg"></audio>
+
+<!-- 1: WELCOME -->
+<section class="screen active" id="s1"><div class="wrap">
+  <div class="eyebrow">A little surprise, made with a lot of love</div><div class="hero-heart heart">♡</div>
+  <h1>For you,<br><span class="script">my Anu.</span></h1>
+  <p class="lead">Some days are special because of what happens. And some are special simply because someone like you was born. I made a little world for you. Take your time and open each little surprise. i hope u would love it.</p>
+  <button class="btn" onclick="go(2)">ENTER YOUR LITTLE WORLD ✨</button>
+  <div class="footer">JANUARY 02, 2027 · MADE WITH LOVE DARLING, JUST FOR YOU</div>
+</div></section>
+
+<!-- 2: COUNTDOWN -->
+<section class="screen" id="s2"><div class="wrap">
+  <div class="eyebrow">just you get ready to celebrate your sweet birthday</div><h2>Counting down to<br><span class="script">your beautiful day.</span></h2>
+  <p class="lead">A little reminder that the universe has a reason to celebrate on January 2. Every second brings us closer to your day.</p>
+  <div class="countdown" aria-live="polite">
+    <div class="timebox"><strong id="days">000</strong><span>DAYS</span></div>
+    <div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+  <h3 class="script pink" id="countdownNote">The sweetest day is almost here. ♡</h3>
+  <p class="hint">Countdown ends at midnight, Nepal time (UTC+05:45).</p><br>
+  <button class="btn" onclick="go(3)">LET'S MAKE A WISH 🕯️</button>
+</div></section>
+
+<!-- 3: CAKE -->
+<section class="screen" id="s3"><div class="wrap">
+  <div class="eyebrow">Chapter 01 · Make a wish</div><h2>A cake for the <span class="script">birthday girl.</span></h2>
+  <p class="lead">Close your eyes, make a wish that your heart has been holding quietly, and tap each little flame to send it out into the universe.</p>
+  <div class="cake"><div class="candles">
+    <div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div>
+  </div><div class="cake-top"></div><div class="cake-base"></div><div class="plate"></div></div>
+  <h3 class="script pink" id="candleText">Five little flames, a thousand wishes.</h3><p class="hint">Tap all five candles to blow them out.</p><br>
+  <button class="btn" id="candleNext" disabled onclick="go(4)">CONTINUE TO YOUR WISHES</button>
+</div></section>
+
+<!-- 4: WISHES -->
+<section class="screen" id="s4"><div class="wrap">
+  <div class="eyebrow">Chapter 02 · All the things I wish for you</div><h2>May life be as lovely<br>as <span class="script">your heart.</span></h2>
+  <div class="wishes">
+    <article class="wish"><b>01 · Endless joy</b><p>May your laughter come easily, your smile stay bright, and happiness find you even on the most ordinary days.</p></article>
+    <article class="wish"><b>02 · Gentle days</b><p>When life feels heavy, may you find the strength to keep going and the comfort of knowing you are never less than enough.</p></article>
+    <article class="wish"><b>03 · Beautiful dreams</b><p>May every dream you whisper to yourself grow wings. May the world open doors for you, once thought were impossible.</p></article>
+    <article class="wish"><b>04 · A loved heart</b><p>May you always be surrounded by kindness, honesty, warmth, and people celebrate your special day for person you are.</p></article>
+  </div>
+  <button class="btn" onclick="go(5)">LET'S REVISIT OUR MEMORIES 📷</button>
+</div></section>
+
+<!-- 5: CINEMATIC SLIDESHOW -->
+<section class="screen" id="s5"><div class="wrap">
+  <div class="eyebrow">Chapter 03 · Little moments, forever memories</div><h2>Our little <span class="script">universe.</span></h2>
+  <p class="lead">Every picture is a little time machine. Open the full-screen slideshow and let the memories take their time.</p>
+  <div class="gallery" id="gallery"></div>
+  <button class="btn" id="playSlideshow">OPEN CINEMATIC SLIDESHOW ✨</button>
+  <p class="hint" style="margin-top:15px">Add up to 24 photos named photo1.jpg through photo24.jpg beside index.html, and add your song as music.mp3.</p><br>
+  <button class="btn ghost" onclick="go(6)">NEXT: A LETTER FROM MY HEART 💌</button>
+</div></section>
+
+<!-- 6: ENVELOPE LETTER -->
+<section class="screen" id="s6"><div class="wrap">
+  <div class="eyebrow">Chapter 04 · Something I have been wanting to tell you</div><h2>A letter, sealed with <span class="script">love.</span></h2>
+  <p class="lead">There are feelings that deserve more than a quick message. I put a few of mine inside this envelope. Break the seal, my love.</p>
+  <div class="envelope-scene"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the sealed love letter">
+    <div class="env-back"></div><div class="env-paper">To my Anu,<br>there are a thousand things<br>I want you to know... ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
+  </div></div>
+  <p class="hint" id="envelopeHint">Tap the envelope to open your letter.</p>
+  <article class="letter" id="letter"><h3>To my dearest Anu, ♡</h3>
+  <p>My love,
+
+I wish I could put every feeling I have for you into words, but some emotions are simply too vast for sentences.
+
+On your birthday, I hope you see yourself the way, I wish you could see through my eyes: precious, extraordinary, and worthy of every beautiful thing this life can offer to you.
+
+I hope you never question your worth. I hope you keep choosing your dreams, keep finding reasons to laugh, and never let the difficult chapters convince you that your story isn't beautiful.
+
+I cannot promise that every day will be perfect. But I can promise that my wishes for you will always be gentle: Although whether i exist in your life or not in future. may you be safe, may you be happy, may you become everything you dream of becoming.
+
+Thank you for being you, Kanu. For the little moments, the memories, the smiles, and the feelings that words can barely hold.
+
+If time gives us a thousand more memories, I hope we fill them with kindness, laughter, patience, and a love that keeps choosing each other.
+
+Happy Birthday, my favourite person.
+
+All my love,
+Forever and always. ♾️</p></article>
+  <button class="btn" id="letterNext" disabled onclick="go(7)">I HAVE ONE MORE GIFT FOR YOU 🌹</button>
+</div></section>
+
+<!-- 7: ROSE BOUQUET -->
+<section class="screen" id="s7"><div class="wrap">
+  <div class="eyebrow">Chapter 05 · A little garden for you</div><h2>For the girl who makes<br>flowers look <span class="script">ordinary.</span></h2>
+  <p class="lead">A virtual bouquet, because even a thousand roses could never quite say everything I wish to tell you.</p>
+  <div class="bouquet" id="bouquet">
+    <div class="stem"><span class="rosehead"></span><i class="leaf"></i></div>
+    <div class="stem"><span class="rosehead"></span><i class="leaf right"></i></div>
+    <div class="stem"><span class="rosehead"></span><i class="leaf"></i></div>
+    <div class="stem"><span class="rosehead"></span><i class="leaf right"></i></div>
+    <div class="stem"><span class="rosehead"></span><i class="leaf"></i></div>
+  </div>
+  <h3 class="script pink">Five roses. One beautiful you.</h3>
+  <p class="hint">A little bouquet that will never fade. 🌹</p><br>
+  <button class="btn" onclick="bloomAgain();go(8)">OPEN YOUR LITTLE GIFTS 🎁</button>
+</div></section>
+
+<!-- 8: GIFTS -->
+<section class="screen" id="s8"><div class="wrap">
+  <div class="eyebrow">Chapter 06 · Seven little surprises</div><h2>Unwrap a little <span class="script">happiness.</span></h2>
+  <p class="lead">Each gift holds a feeling. Open all seven to discover the final hidden message.</p>
+  <div class="gift-grid" id="gifts"></div><div id="giftMessage">Choose a gift. I hide a little piece of my heart inside. ♡</div>
+  <p class="hint" id="giftCount">0 of 7 gifts opened</p>
+  <button class="btn" id="giftNext" disabled onclick="go(9)">UNLOCK YOUR SECRET MESSAGE 🔐</button>
+</div></section>
+
+<!-- 9: HIDDEN MESSAGE -->
+<section class="screen" id="s9"><div class="wrap">
+  <div class="eyebrow">Chapter 07 · A secret, just for you</div><h2>You found every little <span class="script">piece.</span></h2>
+  <p class="lead">You made it through every chapter. This last message was waiting at the end, just for you.</p>
+  <div class="secret" id="secret"><div class="hero-heart heart">💗</div><h3 class="gold">A little promise for you, Anu</h3>
+    <p>You never have to be anything other than yourself to deserve love, care, and happiness. Keep growing, keep glowing, and keep believing in the beautiful person you are. Whatever tomorrow brings, I hope you never forget how deeply you deserve good things. My favourite part of every story is the possibility of another page with you. ♾️</p>
+    <div class="script" style="font-size:25px">You are loved. More than these words can hold.</div>
+  </div>
+  <button class="btn" id="revealSecret" onclick="revealSecret()">REVEAL MY LAST SECRET ✨</button>
+  <br><br><button class="btn" id="finalNext" style="display:none" onclick="go(10)">ONE LAST THING... 🎆</button>
+</div></section>
+
+<!-- 10: FINALE -->
+<section class="screen" id="s10"><div class="wrap">
+  <div class="final-card">
+    <div class="eyebrow">The final chapter · But never the end</div><div class="hero-heart heart">💖</div>
+    <h1>Happy Birthday,<br><span class="script">my Anu Darling.</span></h1>
+    <p>May this year be softer on your heart, kinder to your dreams, and full of moments that remind you how beautiful life can be.
+
+May you laugh until your cheeks hurt, find courage in uncertain moments, and discover new reasons to fall in love with life.
+
+And if I could make one wish for you, it would be this: may happiness always know your address.</p>
+    <h2 class="script pink">My favourite story is still being written. ♾️</h2><br>
+    <button class="btn" id="fireworkBtn">LIGHT UP THE SKY FOR ANU 🎆</button>
+    <div class="footer">MADE WITH LOVE · JANUARY 02, 2027</div>
+  </div>
+</div></section>
+
+<!-- SLIDESHOW MODAL -->
+<div class="modal" id="slideshow" aria-modal="true" role="dialog" aria-label="Photo slideshow">
+  <div class="slide-stage"><button class="pill close" id="closeSlides">CLOSE ✕</button>
+    <img id="slideImage" src="" alt="A special memory">
+    <div class="slide-caption" id="slideCaption"></div>
+    <div class="slide-controls"><button class="pill" id="prevSlide">← PREVIOUS</button><button class="pill" id="pauseSlide">PAUSE</button><button class="pill" id="nextSlide">NEXT →</button></div>
+  </div>
+</div>
+<script>
+
+/* =====================================================
+   WEBSITE PASSWORD
+   Change this value before publishing.
+   Example: const WEBSITE_PASSWORD = "YourSecretWord2027!";
+   NOTE: This is a front-end password gate, not secure
+   authentication. The password can be found in source code.
+   ===================================================== */
+const WEBSITE_PASSWORD = "Anubabe0102iloveu";
+
+/* Password gate */
+const passwordForm = document.getElementById("passwordForm");
+const passwordInput = document.getElementById("birthdayPassword");
+const passwordError = document.getElementById("gateError");
+const passwordGate = document.getElementById("passwordGate");
+passwordForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  if (passwordInput.value === WEBSITE_PASSWORD) {
+    passwordGate.classList.add("hidden");
+    document.body.classList.remove("locked");
+    passwordError.textContent = "";
+    passwordInput.value = "";
+    // Start the birthday welcome screen only after successful entry.
+    document.getElementById("s1").classList.add("active");
+  } else {
+    passwordError.textContent = "That isn't the secret password. Try again, my love. ♡";
+    passwordInput.value = "";
+    passwordInput.focus();
+  }
+});
+window.addEventListener("load", () => passwordInput.focus());
+
+/* =====================================================
+   PERSONAL SETTINGS — EDIT YOUR DETAILS HERE
+   Keep photos and music in the same folder as index.html.
+   ===================================================== */
+const SETTINGS = {
+  birthday: "2027-01-02T00:00:00+05:45", // Nepal midnight
+  photos: Array.from({length:24},(_,i)=>`photo${i+1}.jpg`),
+  captions: [
+    "A beautiful little moment ♡","My favourite smile","A memory to keep close",
+    "A little piece of happiness","The magic of ordinary days","A moment worth remembering",
+    "My favourite view","A story in one photograph","A thousand little feelings",
+    "The day feels brighter","A memory wrapped in love","The world in one frame",
+    "Beautiful, just like you","To all the moments still to come","Always a favourite ♾️",
+    "A thousand reasons to smile","My heart keeps this one","A little forever with you","The sweetest chapter yet","Every frame, a feeling","My favourite kind of magic","Here is to us, always","One more memory to treasure","You make ordinary moments unforgettable"
+  ],
+  slideshowInterval: 4200
+};
+
+/* Navigation and completion tracking */
+let currentScreen=1;
+const completed=new Set();
+function markDone(id){completed.add(id)}
+function go(n){
+  // Mark the chapter being left as completed, only if its interaction is complete.
+  if(currentScreen===1) markDone(1);
+  if(currentScreen===2) markDone(2); // wishes/countdown viewed
+  if(currentScreen===4) markDone(4);
+  if(currentScreen===5) markDone(5);
+  if(currentScreen===7) markDone(7);
+  if(currentScreen===8 && opened.size===7) markDone(8);
+  if(currentScreen===3 && candles===5) markDone(3);
+  if(currentScreen===6 && letterOpened) markDone(6);
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+  currentScreen=n;
+  document.getElementById("progress").style.width=((n-1)/9*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(n===9) { if(opened.size===7 && letterOpened && candles===5) markDone(9); }
+}
+
+/* Countdown — exact Nepal time, Jan 2 2027 at 00:00 UTC+05:45 */
+function updateCountdown(){
+  const target=new Date(SETTINGS.birthday).getTime(), now=Date.now();
+  let diff=Math.max(0,target-now);
+  const d=Math.floor(diff/86400000); diff%=86400000;
+  const h=Math.floor(diff/3600000); diff%=3600000;
+  const m=Math.floor(diff/60000); const s=Math.floor((diff%60000)/1000);
+  document.getElementById("days").textContent=String(d).padStart(3,"0");
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+  if(target<=now) document.getElementById("countdownNote").textContent="It's your day, Anu. Happy Birthday! ♡";
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+/* Music — browser starts audio only after a visitor action */
+const music=document.getElementById("music"), musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+  if(music.paused){try{await music.play();musicBtn.textContent="♫ Music playing";}catch(e){musicBtn.textContent="Add music.mp3 first";}}
+  else{music.pause();musicBtn.textContent="♫ Play our song";}
+});
+
+/* Candles */
+let candles=0;
+document.querySelectorAll(".flame").forEach(f=>{
+  f.addEventListener("click",()=>{
+    if(f.dataset.out)return;f.dataset.out="1";f.style.opacity="0";f.style.transform="scale(0)";
+    candles++;document.getElementById("candleText").textContent=candles===5?"Your wish is on its way to the universe! ✨":`${5-candles} little flames left...`;
+    if(candles===5){document.getElementById("candleNext").disabled=false;burst(100);}
+  });
+});
+
+/* Photo gallery + slideshow. Missing images are gracefully hidden. */
+const photoList=[];
+const gallery=document.getElementById("gallery");
+SETTINGS.photos.forEach((src,i)=>{
+  const fig=document.createElement("figure");fig.className="photo";fig.style.setProperty("--r",i%2?"2deg":"-2deg");
+  const img=document.createElement("img");img.src=src;img.alt=`Memory ${i+1}`;img.loading="lazy";
+  img.onerror=()=>{fig.remove();const idx=photoList.findIndex(p=>p.src===src);if(idx>=0)photoList.splice(idx,1);};
+  const cap=document.createElement("figcaption");cap.textContent=SETTINGS.captions[i]||"A memory ♡";
+  fig.append(img,cap);fig.addEventListener("click",()=>{const idx=photoList.findIndex(p=>p.src===src);if(idx>=0)openSlides(idx);});
+  gallery.append(fig);photoList.push({src,caption:cap.textContent});
+});
+let slideIndex=0,slideTimer=null,slidePaused=false;
+const modal=document.getElementById("slideshow");
+function showSlide(){if(!photoList.length)return;const p=photoList[slideIndex];document.getElementById("slideImage").src=p.src;document.getElementById("slideCaption").textContent=p.caption;}
+function openSlides(index=0){if(!photoList.length){alert("Add your photos as photo1.jpg through photo24.jpg beside index.html first.");return;}slideIndex=index;showSlide();modal.classList.add("open");slidePaused=false;document.getElementById("pauseSlide").textContent="PAUSE";startSlides();}
+function startSlides(){clearInterval(slideTimer);if(!slidePaused)slideTimer=setInterval(()=>{slideIndex=(slideIndex+1)%photoList.length;showSlide();},SETTINGS.slideshowInterval);}
+function closeSlides(){modal.classList.remove("open");clearInterval(slideTimer);}
+document.getElementById("playSlideshow").addEventListener("click",()=>openSlides());
+document.getElementById("closeSlides").addEventListener("click",closeSlides);
+document.getElementById("nextSlide").addEventListener("click",()=>{slideIndex=(slideIndex+1)%photoList.length;showSlide();});
+document.getElementById("prevSlide").addEventListener("click",()=>{slideIndex=(slideIndex-1+photoList.length)%photoList.length;showSlide();});
+document.getElementById("pauseSlide").addEventListener("click",e=>{slidePaused=!slidePaused;e.currentTarget.textContent=slidePaused?"PLAY":"PAUSE";startSlides();});
+modal.addEventListener("click",e=>{if(e.target===modal)closeSlides();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSlides();});
+
+/* Envelope */
+const envelope=document.getElementById("envelope");let letterOpened=false;
+function openLetter(){if(letterOpened)return;letterOpened=true;envelope.classList.add("opened");document.getElementById("envelopeHint").textContent="A little piece of my heart, just for you.";setTimeout(()=>{document.getElementById("letter").classList.add("show");document.getElementById("letterNext").disabled=false;},850);}
+envelope.addEventListener("click",openLetter);envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter();}});
+
+/* Bouquet replay */
+function bloomAgain(){document.querySelectorAll(".rosehead").forEach(r=>{r.style.animation="none";void r.offsetWidth;r.style.animation="bloom 1.4s .2s both";});}
+
+/* Gifts — all seven required */
+const giftData=[
+ ["🌹","A rose","For the person who makes every ordinary day bloom."],
+ ["💎","A diamond","A reminder that your light is yours. Never let anyone dim it."],
+ ["🧸","A hug","A thousand warm hugs for every moment I cannot be beside you."],
+ ["💌","A note","If I wrote every reason you matter, I would run out of pages."],
+ ["🌙","A moon","while looking into sky, Moon reminds me of you and i just keep admiring it."],
+ ["🎀","A promise","May I always cheer for your peace, your dreams, and your happiness."],
+ ["♾️","Forever","My favourite gift is the chance to make more beautiful memories."]
+];
+const gifts=document.getElementById("gifts"),opened=new Set();
+giftData.forEach((g,i)=>{
+ const b=document.createElement("button");b.className="gift";b.innerHTML=`<span class="emoji">🎁</span><b>${g[1]}</b><small>Tap to unwrap</small>`;
+ b.addEventListener("click",()=>{if(opened.has(i))return;opened.add(i);b.querySelector(".emoji").textContent=g[0];b.querySelector("small").textContent="Opened with love ♡";b.style.borderColor="#f3d49a";document.getElementById("giftMessage").textContent=g[2];document.getElementById("giftCount").textContent=`${opened.size} of 7 gifts opened`;burst(45);if(opened.size===7){document.getElementById("giftNext").disabled=false;document.getElementById("giftMessage").textContent="All seven gifts opened. But there is no end to the love I wish you. ♡";}});
+ gifts.append(b);
+});
+
+/* Hidden message only unlocks after the cake, envelope and gifts are completed. */
+function revealSecret(){
+ if([1,2,3,4,5,6,7,8].some(id=>!completed.has(id)) || candles!==5 || !letterOpened || opened.size!==7){
+  alert("Complete every chapter, make your candle wish, open your letter, and unwrap all seven gifts first. ♡");return;
+ }
+ document.getElementById("secret").classList.add("show");
+ document.getElementById("revealSecret").style.display="none";
+ document.getElementById("finalNext").style.display="inline-block";
+ burst(150);
+}
+
+/* Star field */
+const stars=document.getElementById("stars"),sctx=stars.getContext("2d");let starDots=[];
+function resizeStars(){stars.width=innerWidth*devicePixelRatio;stars.height=innerHeight*devicePixelRatio;sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);starDots=Array.from({length:100},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random(),v:Math.random()*.012+.003}));}
+resizeStars();addEventListener("resize",resizeStars);
+function drawStars(){sctx.clearRect(0,0,innerWidth,innerHeight);starDots.forEach(p=>{p.a+=p.v;if(p.a>1||p.a<.15)p.v*=-1;sctx.globalAlpha=p.a;sctx.fillStyle="#ffe5ed";sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill();});requestAnimationFrame(drawStars);}drawStars();
+
+/* Confetti burst */
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let bits=[],fxRunning=false;
+function sizeFx(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}sizeFx();addEventListener("resize",sizeFx);
+function burst(n=100){for(let i=0;i<n;i++)bits.push({x:innerWidth/2+(Math.random()-.5)*100,y:innerHeight*.42,vx:(Math.random()-.5)*11,vy:-Math.random()*10-2,g:.13,size:Math.random()*7+3,life:100+Math.random()*70,c:["#f18aa9","#f3d49a","#fff5ef","#c94f78","#d9b7ff"][Math.floor(Math.random()*5)]});if(!fxRunning){fxRunning=true;drawFx();}}
+function drawFx(){ctx.clearRect(0,0,innerWidth,innerHeight);bits.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.life--;ctx.globalAlpha=Math.min(1,p.life/25);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.size,p.size*1.5);});bits=bits.filter(p=>p.life>0&&p.y<innerHeight+20);ctx.globalAlpha=1;if(bits.length)requestAnimationFrame(drawFx);else{fxRunning=false;ctx.clearRect(0,0,innerWidth,innerHeight);}}
+
+/* Finale fireworks */
+const fw=document.getElementById("fireworks"),wctx=fw.getContext("2d");let rockets=[],fireworkActive=false;
+function sizeFw(){fw.width=innerWidth*devicePixelRatio;fw.height=innerHeight*devicePixelRatio;wctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}sizeFw();addEventListener("resize",sizeFw);
+function launchFirework(){const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.12+Math.random()*.42),color=["#ff8eae","#f3d49a","#ffffff","#d9b7ff"][Math.floor(Math.random()*4)];for(let i=0;i<65;i++){const a=Math.PI*2*i/65,s=1+Math.random()*4;rockets.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,c:color,r:Math.random()*2+1});}}
+function drawFireworks(){wctx.fillStyle="rgba(12,5,15,.17)";wctx.fillRect(0,0,innerWidth,innerHeight);rockets.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;wctx.globalAlpha=Math.max(0,p.life/85);wctx.fillStyle=p.c;wctx.beginPath();wctx.arc(p.x,p.y,p.r,0,Math.PI*2);wctx.fill();});rockets=rockets.filter(p=>p.life>0);wctx.globalAlpha=1;if(fireworkActive||rockets.length)requestAnimationFrame(drawFireworks);else{wctx.clearRect(0,0,innerWidth,innerHeight);fw.classList.remove("active");}}
+function finale(){
+  fw.classList.add("active");fireworkActive=true;
+  const skyMessage=document.getElementById("skyMessage");
+  skyMessage.classList.remove("show");skyMessage.setAttribute("aria-hidden","false");
+  void skyMessage.offsetWidth;skyMessage.classList.add("show");
+  // Stagger the fireworks so the words appear first, then the sky blooms around them.
+  for(let i=0;i<8;i++)setTimeout(launchFirework,i*420);
+  if(!fw.dataset.running){fw.dataset.running="1";drawFireworks();}
+  setTimeout(()=>{fireworkActive=false;fw.dataset.running="";},5600);
+  setTimeout(()=>{skyMessage.classList.remove("show");skyMessage.setAttribute("aria-hidden","true");},6200);
+  burst(260);
+}
+document.getElementById("fireworkBtn").addEventListener("click",finale);
+</script>
+</body>
+</html>
