@@ -447,7 +447,294 @@ function finale(){
   setTimeout(()=>{skyMessage.classList.remove("show");skyMessage.setAttribute("aria-hidden","true");},6200);
   burst(260);
 }
-document.getElementById("fireworkBtn").addEventListener("click",finale);
+
 </script>
+
+<!-- ANU'S ROMANTIC FIREWORKS AND SKY LANTERNS -->
+<style>
+#anuSkyShow {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+  background: radial-gradient(ellipse at center, rgba(20,10,42,.12), transparent 75%);
+}
+#anuSkyCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.anu-love-line {
+  position: absolute;
+  left: 50%;
+  top: 19%;
+  width: 90%;
+  transform: translate(-50%, 15px);
+  text-align: center;
+  color: #fff4dc;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 3vw, 30px);
+  font-style: italic;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px #ffb7dc, 0 0 28px #ff70c5;
+  opacity: 0;
+  transition: opacity 2s ease, transform 2s ease;
+}
+.anu-love-line.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.anu-lantern {
+  position: absolute;
+  bottom: -100px;
+  width: 35px;
+  height: 48px;
+  border-radius: 45% 45% 35% 35%;
+  background: linear-gradient(90deg,#a94c18,#ffe9a0 48%,#c36a22);
+  box-shadow: 0 0 18px 7px rgba(255,180,70,.55),
+              inset 0 0 12px #fff2bd;
+  animation: anuLanternRise 13s linear forwards;
+}
+.anu-lantern:before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff4b0;
+  box-shadow: 0 0 18px 8px #ffb84d;
+}
+@keyframes anuLanternRise {
+  0% { transform: translate(0,0) rotate(-4deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(35px,-55vh) rotate(5deg); }
+  100% { transform: translate(-20px,-115vh) rotate(-4deg); opacity: 0; }
+}
+</style>
+
+<div id="anuSkyShow" aria-hidden="true">
+  <canvas id="anuSkyCanvas"></canvas>
+  <div class="anu-love-line" id="anuLoveLine"></div>
+</div>
+
+<script>
+(() => {
+  const show = document.getElementById("anuSkyShow");
+  const canvas = document.getElementById("anuSkyCanvas");
+  const ctx = canvas.getContext("2d");
+  const line = document.getElementById("anuLoveLine");
+  const button = document.getElementById("fireworkBtn");
+
+  if (!show || !canvas || !ctx || !line || !button) return;
+
+  let active = false;
+  let particles = [];
+  let animationFrame;
+  let timers = [];
+  let fireworkInterval = null;
+  let startedAt = 0;
+
+  const romanticLines = [
+    "If I could gift you the universe, I would still choose to give you my heart. ♡",
+    "Every little light in this sky reminds me of the light you bring into my life.",
+    "May your dreams rise higher than these lanterns, my darling.",
+    "Among billions of stars, you will always be my favourite universe.",
+    "No firework could ever shine brighter than the smile you bring to my world. ∞"
+  ];
+
+  const colors = [
+    "#ffd166", "#ff70b8", "#bda0ff",
+    "#8deaff", "#fff4d6", "#ff9866"
+  ];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst(x, y, power = 1) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = Math.floor(120 * power);
+
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (Math.random() * 5 + 2) * power;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 65 + Math.random() * 45,
+        max: 110,
+        color,
+        size: Math.random() * 2.6 + .8,
+        gravity: .035
+      });
+    }
+  }
+
+  function draw() {
+    if (!active) return;
+
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    particles = particles.filter(p => p.life > 0);
+
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.vx *= .985;
+      p.vy *= .985;
+      p.life--;
+
+      ctx.globalAlpha = Math.max(0, p.life / p.max);
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+    animationFrame = requestAnimationFrame(draw);
+  }
+
+  function launchRandom() {
+    burst(
+      innerWidth * (.10 + Math.random() * .80),
+      innerHeight * (.10 + Math.random() * .52),
+      1 + Math.random() * .85
+    );
+  }
+
+  function later(fn, delay) {
+    const id = setTimeout(fn, delay);
+    timers.push(id);
+  }
+
+  function addLantern() {
+    if (!active) return;
+
+    const lantern = document.createElement("div");
+    lantern.className = "anu-lantern";
+    lantern.style.left = (5 + Math.random() * 90) + "%";
+    lantern.style.animationDuration = (11 + Math.random() * 5) + "s";
+    lantern.style.animationDelay = (Math.random() * 1.5) + "s";
+
+    show.appendChild(lantern);
+    later(() => lantern.remove(), 19000);
+  }
+
+  function stopShow() {
+    active = false;
+
+    if (fireworkInterval !== null) {
+      clearInterval(fireworkInterval);
+      fireworkInterval = null;
+    }
+
+    timers.forEach(id => {
+      clearTimeout(id);
+      clearInterval(id);
+    });
+    timers = [];
+
+    cancelAnimationFrame(animationFrame);
+    particles = [];
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+    show.querySelectorAll(".anu-lantern").forEach(el => el.remove());
+    line.classList.remove("show");
+    show.style.display = "none";
+    show.setAttribute("aria-hidden", "true");
+  }
+
+  function startShow() {
+    if (active) stopShow();
+
+    active = true;
+    startedAt = Date.now();
+
+    show.style.display = "block";
+    show.setAttribute("aria-hidden", "false");
+
+    resize();
+    particles = [];
+
+    // Three dramatic opening explosions
+    burst(innerWidth * .25, innerHeight * .35, 1.8);
+    burst(innerWidth * .75, innerHeight * .30, 1.8);
+    burst(innerWidth * .50, innerHeight * .20, 2.1);
+
+    draw();
+
+    // Continuous fireworks for 38 seconds
+    fireworkInterval = setInterval(() => {
+      if (Date.now() - startedAt >= 38000) {
+        clearInterval(fireworkInterval);
+        fireworkInterval = null;
+        return;
+      }
+
+      launchRandom();
+
+      if (Math.random() > .45) later(launchRandom, 250);
+      if (Math.random() > .70) later(launchRandom, 500);
+
+    }, 650);
+
+    // Twelve floating sky lanterns
+    for (let i = 0; i < 12; i++) {
+      later(addLantern, i * 1900);
+    }
+
+    // Five romantic messages
+    romanticLines.forEach((message, index) => {
+      later(() => {
+        line.textContent = message;
+        line.classList.add("show");
+
+        later(() => line.classList.remove("show"), 4200);
+      }, 2500 + index * 6800);
+    });
+
+    // Grand closing fireworks
+    later(() => {
+      for (let i = 0; i < 9; i++) {
+        later(() => {
+          burst(
+            innerWidth * (.08 + Math.random() * .84),
+            innerHeight * (.12 + Math.random() * .45),
+            1.9
+          );
+        }, i * 300);
+      }
+    }, 33000);
+
+    // Finish after approximately 40.5 seconds
+    later(stopShow, 40500);
+  }
+
+  button.addEventListener("click", startShow);
+  window.addEventListener("resize", () => {
+    if (active) resize();
+  });
+
+})();
+</script>
+  
+<!-- END ANU'S ROMANTIC FIREWORKS AND SKY LANTERNS -->
+
 </body>
 </html>
