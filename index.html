@@ -90,7 +90,7 @@ body.locked{overflow:hidden}
 <div id="skyMessage" aria-live="polite" aria-hidden="true">
   <div class="sky-title">HAPPY BIRTHDAY DARLING</div>
   <span class="sky-love">I LOVE YOU SO MUCH</span>
-  <div class="sky-note">YOU ARE MY FAVOURITE UNIVERSE</div>
+  <div class="sky-note">YOU ARE MY FAVOURITE PERSON</div>
   <span class="sky-sparkle">✦ ♡ ✦</span>
 </div>
 <header class="topbar"><div class="brand">a little universe for Anu ♡</div><div class="top-actions"><button class="pill" id="musicBtn">♫ Play our song</button><button class="pill" id="soundBtn" aria-label="Toggle sound effects">♡ Sound on</button></div></header>
@@ -118,12 +118,12 @@ body.locked{overflow:hidden}
   </div>
   <h3 class="script pink" id="countdownNote">The sweetest day is almost here. ♡</h3>
   <p class="hint">Countdown ends at midnight, Nepal time (UTC+05:45).</p><br>
-  <button class="btn" onclick="go(3)">LET'S MAKE A WISH 🕯️</button>
+  <button class="btn" onclick="go(3)">LET'S MAKE A WISH DARLING🕯️</button>
 </div></section>
 
 <!-- 3: CAKE -->
 <section class="screen" id="s3"><div class="wrap">
-  <div class="eyebrow">Chapter 01 · Make a wish</div><h2>A cake for the <span class="script">birthday girl.</span></h2>
+  <div class="eyebrow">Chapter 01 · Make a wish Babe</div><h2>A cake for the <span class="script">birthday girl.</span></h2>
   <p class="lead">Close your eyes, make a wish that your heart has been holding quietly, and tap each little flame to send it out into the universe.</p>
   <div class="cake"><div class="candles">
     <div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div>
@@ -150,7 +150,7 @@ body.locked{overflow:hidden}
   <p class="lead">Every picture is a little time machine. Open the full-screen slideshow and let the memories take their time.</p>
   <div class="gallery" id="gallery"></div>
   <button class="btn" id="playSlideshow">OPEN CINEMATIC SLIDESHOW ✨</button>
-  <p class="hint" style="margin-top:15px">Add up to 24 photos named photo1.jpg through photo24.jpg beside index.html, and add your song as music.mp3.</p><br>
+  <p class="hint" style="margin-top:15px">Add up to 31 photos named photo1.jpg through photo31.jpg beside index.html, and add your song as music.mp3.</p><br>
   <button class="btn ghost" onclick="go(6)">NEXT: A LETTER FROM MY HEART 💌</button>
 </div></section>
 
@@ -159,11 +159,11 @@ body.locked{overflow:hidden}
   <div class="eyebrow">Chapter 04 · Something I have been wanting to tell you</div><h2>A letter, sealed with <span class="script">love.</span></h2>
   <p class="lead">There are feelings that deserve more than a quick message. I put a few of mine inside this envelope. Break the seal, my love.</p>
   <div class="envelope-scene"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the sealed love letter">
-    <div class="env-back"></div><div class="env-paper">To my Anu,<br>there are a thousand things<br>I want you to know... ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
+    <div class="env-back"></div><div class="env-paper">To my Kanu,<br>there are a thousand things<br>I want you to know... ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
   </div></div>
   <p class="hint" id="envelopeHint">Tap the envelope to open your letter.</p>
-  <article class="letter" id="letter"><h3>To my dearest Anu, ♡</h3>
-  <p>My love,
+  <article class="letter" id="letter"><h3>To my dearest Kanu, ♡</h3>
+  <p>My Darling,
 
 I wish I could put every feeling I have for you into words, but some emotions are simply too vast for sentences.
 
@@ -231,7 +231,7 @@ Forever and always. ♾️</p></article>
 May you laugh until your cheeks hurt, find courage in uncertain moments, and discover new reasons to fall in love with life.
 
 And if I could make one wish for you, it would be this: may happiness always know your address.</p>
-    <h2 class="script pink">My favourite story is still being written. ♾️</h2><br>
+    <h2 class="script pink">My favourite wishes is to see, May you succeed in life. ♾️</h2><br>
     <button class="btn" id="fireworkBtn">LIGHT UP THE SKY FOR ANU 🎆</button>
     <div class="footer">MADE WITH LOVE · JANUARY 02, 2027</div>
   </div>
@@ -284,7 +284,7 @@ window.addEventListener("load", () => passwordInput.focus());
    ===================================================== */
 const SETTINGS = {
   birthday: "2027-01-02T00:00:00+05:45", // Nepal midnight
-  photos: Array.from({length:24},(_,i)=>`photo${i+1}.jpg`),
+  photos: Array.from({length:31},(_,i)=>`photo${i+1}.jpg`),
   captions: [
     "A beautiful little moment of my Baby♡","you look sooo pretty Darling","Miss you alottt babe",
     "one of my favourite potrait of you","your most comfort and fav person","A moment worth remembering with such a pure soul",
@@ -364,7 +364,7 @@ SETTINGS.photos.forEach((src,i)=>{
 let slideIndex=0,slideTimer=null,slidePaused=false;
 const modal=document.getElementById("slideshow");
 function showSlide(){if(!photoList.length)return;const p=photoList[slideIndex];document.getElementById("slideImage").src=p.src;document.getElementById("slideCaption").textContent=p.caption;}
-function openSlides(index=0){if(!photoList.length){alert("Add your photos as photo1.jpg through photo24.jpg beside index.html first.");return;}slideIndex=index;showSlide();modal.classList.add("open");slidePaused=false;document.getElementById("pauseSlide").textContent="PAUSE";startSlides();}
+function openSlides(index=0){if(!photoList.length){alert("Add your photos as photo1.jpg through photo31.jpg beside index.html first.");return;}slideIndex=index;showSlide();modal.classList.add("open");slidePaused=false;document.getElementById("pauseSlide").textContent="PAUSE";startSlides();}
 function startSlides(){clearInterval(slideTimer);if(!slidePaused)slideTimer=setInterval(()=>{slideIndex=(slideIndex+1)%photoList.length;showSlide();},SETTINGS.slideshowInterval);}
 function closeSlides(){modal.classList.remove("open");clearInterval(slideTimer);}
 document.getElementById("playSlideshow").addEventListener("click",()=>openSlides());
